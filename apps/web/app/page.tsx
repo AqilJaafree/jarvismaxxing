@@ -3,7 +3,19 @@ import { useRef, useState } from "react";
 import { MicButton } from "@/components/MicButton";
 import { SessionPanel } from "@/components/SessionPanel";
 import { AuditLog } from "@/components/AuditLog";
+import { playConfirm, playError, playArbitrage } from "@/lib/sound";
 import styles from "@/styles/jarvis.module.css";
+
+function getBrowserLocation(): Promise<GeolocationCoordinates | null> {
+  return new Promise((resolve) => {
+    if (!navigator.geolocation) return resolve(null);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve(pos.coords),
+      () => resolve(null),
+      { timeout: 3000 }
+    );
+  });
+}
 
 export default function Home() {
   const [enrolled, setEnrolled] = useState(false);
@@ -28,11 +40,15 @@ export default function Home() {
     enrollSamples.current.forEach((blob, i) => fd.append("samples", blob, `sample-${i + 1}.wav`));
     const r = await fetch("/api/enroll", { method: "POST", body: fd });
     const j = await r.json();
-    if (!j.enrolled) return setStatus("❌ Enrollment failed");
+    if (!j.enrolled) {
+      playError();
+      return setStatus("Voice enrollment failed. Try again.");
+    }
     setEnrolled(true);
     enrollSamples.current = [];
     setEnrollCount(0);
-    setStatus("✅ Voice enrolled! Now say 'buy some water'");
+    playConfirm();
+    setStatus("Voice enrolled. Say 'buy some water' or 'get me a coffee'.");
   }
 
   async function verify(audio: Blob) {
@@ -41,9 +57,12 @@ export default function Home() {
     fd.append("audio", audio, "v.wav");
     const r = await fetch("/api/verify", { method: "POST", body: fd });
     const j = await r.json();
-    if (!j.verified) return setStatus(`❌ Voice not verified (score ${j.score?.toFixed?.(2)})`);
+    if (!j.verified) {
+      playError();
+      return setStatus(`Voice not verified (score ${j.score?.toFixed?.(2)}). Try again.`);
+    }
     setMandate(j.mandate);
-    setStatus("✅ Verified — session open");
+    setStatus("Voice verified — session open. Processing…");
     const t = new FormData();
     t.append("audio", audio, "v.wav");
     const tr = await fetch("/api/transcribe", { method: "POST", body: t }).catch(() => null);
@@ -52,18 +71,37 @@ export default function Home() {
   }
 
   async function purchase(transcript: string, m: any) {
-    setStatus(`Preparing payment: "${transcript}"…`);
+    setStatus(`Processing: "${transcript}"…`);
+
+    // Grab browser location for geo-arbitrage (best-effort, non-blocking)
+    const coords = await getBrowserLocation();
+    const body: any = { transcript };
+    if (coords) {
+      body.lat = coords.latitude;
+      body.lng = coords.longitude;
+    }
+
     const r = await fetch("/api/purchase", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ transcript }),
+      body: JSON.stringify(body),
     });
     const j = await r.json();
-    if (!j.ok) return setStatus(`❌ ${j.reason}${j.message ? `: ${j.message}` : ""}`);
+    if (!j.ok) {
+      playError();
+      return setStatus(`${j.reason}${j.message ? `: ${j.message}` : ""}`);
+    }
 
     setMandate({ ...m, spentUsd: (m.spentUsd ?? 0) + j.amountUsd });
     setAudit(j.audit ?? []);
-    setStatus(`✅ Bought ${j.merchant} for $${j.amountUsd} — confirmed (${j.txSig.slice(0, 8)}…)`);
+
+    if (j.arbitrageSaved && j.arbitrageSaved > 0) {
+      playArbitrage();
+      setStatus(`Bought ${j.merchant} for $${j.amountUsd} — saved $${j.arbitrageSaved.toFixed(2)} vs next-cheapest (${j.txSig.slice(0, 8)}…)`);
+    } else {
+      playConfirm();
+      setStatus(`Bought ${j.merchant} for $${j.amountUsd} — confirmed (${j.txSig.slice(0, 8)}…)`);
+    }
   }
 
   return (

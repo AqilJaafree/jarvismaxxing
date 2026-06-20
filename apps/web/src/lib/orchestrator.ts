@@ -19,6 +19,7 @@ export interface PurchaseResult {
   txSig?: string;
   merchant?: string;
   amountUsd?: number;
+  arbitrageSaved?: number;
 }
 
 export async function runPurchase(d: OrchestratorDeps): Promise<PurchaseResult> {
@@ -46,10 +47,16 @@ export async function runPurchase(d: OrchestratorDeps): Promise<PurchaseResult> 
     txSig: result.receipt.reference,
   });
 
+  const nextCheapest = merchant.alternatives?.[0];
+  const arbitrageSaved = nextCheapest
+    ? Math.round((nextCheapest.priceUsd - merchant.priceUsd) * 100) / 100
+    : 0;
+
   return {
     ok: true,
     txSig: result.receipt.reference,
     merchant: merchant.name,
     amountUsd: merchant.priceUsd,
+    ...(arbitrageSaved > 0 && { arbitrageSaved }),
   };
 }

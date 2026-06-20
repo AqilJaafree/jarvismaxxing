@@ -1,7 +1,7 @@
 name: jarvismaxxing
 subdomain: jarvismaxxing
 title: "Jarvismaxxing Merchants"
-description: "Voice-authorized agentic payments demo: water and bus micro-purchases."
+description: "Voice-authorized agentic payments demo: water, bus, coffee, parking."
 category: shopping
 version: v1
 
@@ -40,3 +40,27 @@ endpoints:
           scale: 1
           tiers:
             - price_usd: 1.2
+
+  - method: POST
+    path: "v1/coffee"
+    resource: "coffee"
+    description: "Purchase one coffee from BeanHub"
+    metering:
+      dimensions:
+        - direction: usage
+          unit: requests
+          scale: 1
+          tiers:
+            - price_usd: 1.0
+
+  - method: POST
+    path: "v1/parking"
+    resource: "parking"
+    description: "Purchase one hour of parking from ParkEasy"
+    metering:
+      dimensions:
+        - direction: usage
+          unit: requests
+          scale: 1
+          tiers:
+            - price_usd: 0.8

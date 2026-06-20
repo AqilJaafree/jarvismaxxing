@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
 
   const mandate = mintMandate({
     budgetUsd: 5,
-    categories: ["water", "bus"],
+    categories: ["water", "bus", "coffee", "parking"],
     ttlMs: 600_000,
     voiceScore: v.score,
   });

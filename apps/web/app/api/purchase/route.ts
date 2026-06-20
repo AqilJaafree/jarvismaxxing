@@ -12,7 +12,10 @@ export async function POST(req: NextRequest) {
   if (!mandate)
     return NextResponse.json({ ok: false, reason: "no-mandate" }, { status: 401 });
 
-  const { transcript } = await req.json();
+  const { transcript, lat, lng } = await req.json();
+  const userLocation = typeof lat === "number" && typeof lng === "number"
+    ? { lat, lng }
+    : undefined;
 
   try {
     const res = await runPurchase({
@@ -20,7 +23,7 @@ export async function POST(req: NextRequest) {
       transcript,
       log: sharedAuditLog,
       parse: (t) => parseIntent(t),
-      resolve: (item) => resolveMerchant(item),
+      resolve: (item) => resolveMerchant(item, { userLocation }),
     });
 
     return NextResponse.json(
