@@ -1,0 +1,9 @@
+{
+  "name": "jarvismaxxing",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "test": "pnpm --filter web test"
+  }
+}
