@@ -58,5 +58,12 @@ export async function parseIntent(
   });
   const block = res.content.find((c: any) => c.type === "text");
   const text = (block as any)?.text ?? "{}";
-  return JSON.parse(text) as PurchaseAction;
+  return JSON.parse(stripCodeFence(text)) as PurchaseAction;
+}
+
+// Some providers (esp. via LiteLLM proxying other models) wrap JSON in a
+// markdown code fence despite the system prompt asking for raw JSON.
+function stripCodeFence(text: string): string {
+  const match = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
+  return match ? match[1] : text.trim();
 }

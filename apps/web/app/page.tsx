@@ -1,13 +1,10 @@
 "use client";
 import { useRef, useState } from "react";
-import { useWallet } from "@solana/wallet-adapter-react";
-import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
 import { MicButton } from "@/components/MicButton";
 import { SessionPanel } from "@/components/SessionPanel";
 import { AuditLog } from "@/components/AuditLog";
 
 export default function Home() {
-  const wallet = useWallet();
   const [enrolled, setEnrolled] = useState(false);
   const [enrollCount, setEnrollCount] = useState(0);
   const [mandate, setMandate] = useState<any>(null);
@@ -61,29 +58,20 @@ export default function Home() {
       body: JSON.stringify({ transcript }),
     });
     const j = await r.json();
-    if (!j.ok) return setStatus(`❌ ${j.reason}`);
-
-    // Solana Pay: open payment request URL in new tab
-    if (j.paymentUrl) {
-      setStatus(`🔌 Waiting for wallet approval... (payment URL opened in new tab)`);
-      window.open(j.paymentUrl, "_blank");
-    }
+    if (!j.ok) return setStatus(`❌ ${j.reason}${j.message ? `: ${j.message}` : ""}`);
 
     setMandate({ ...m, spentUsd: (m.spentUsd ?? 0) + j.amountUsd });
     setAudit(j.audit ?? []);
-    setStatus(`✅ Bought ${j.merchant} for $${j.amountUsd} — approve in your wallet`);
+    setStatus(`✅ Bought ${j.merchant} for $${j.amountUsd} — confirmed (${j.txSig.slice(0, 8)}…)`);
   }
 
   return (
     <main style={{ maxWidth: 640, margin: "3rem auto", fontFamily: "system-ui" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "2rem" }}>
         <h1>jarvismaxxing</h1>
-        <WalletMultiButton />
       </div>
-      <p>Voice-authorized agentic payments on Solana devnet.</p>
-      {!wallet.connected ? (
-        <p style={{ color: "#c0392b", fontWeight: "bold" }}>🔌 Connect your wallet to start</p>
-      ) : !enrolled ? (
+      <p>Voice-authorized agentic payments via x402 (pay.sh devnet sandbox).</p>
+      {!enrolled ? (
         <MicButton label={`Enroll voice (${enrollCount}/3)`} onAudio={enroll} />
       ) : (
         <MicButton label="Speak to Jarvis" onAudio={verify} />

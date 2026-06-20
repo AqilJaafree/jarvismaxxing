@@ -5,7 +5,7 @@ import { parseIntent } from "@/lib/intent";
 import { resolveMerchant } from "@/lib/merchants";
 import { AuditLog } from "@/lib/audit";
 
-const sharedLog = new AuditLog();
+export const sharedAuditLog = new AuditLog();
 
 export async function POST(req: NextRequest) {
   const mandate = getMandate();
@@ -14,17 +14,23 @@ export async function POST(req: NextRequest) {
 
   const { transcript } = await req.json();
 
-  const res = await runPurchase({
-    mandate,
-    transcript,
-    log: sharedLog,
-    parse: (t) => parseIntent(t),
-    resolve: (item) => resolveMerchant(item),
-    // Solana Pay: orchestrator returns paymentUrl instead of executing payment
-  });
+  try {
+    const res = await runPurchase({
+      mandate,
+      transcript,
+      log: sharedAuditLog,
+      parse: (t) => parseIntent(t),
+      resolve: (item) => resolveMerchant(item),
+    });
 
-  return NextResponse.json(
-    { ...res, audit: sharedLog.all() },
-    { status: res.ok ? 200 : 403 }
-  );
+    return NextResponse.json(
+      { ...res, audit: sharedAuditLog.all() },
+      { status: res.ok ? 200 : 403 }
+    );
+  } catch (err) {
+    return NextResponse.json(
+      { ok: false, reason: "internal-error", message: err instanceof Error ? err.message : String(err) },
+      { status: 500 }
+    );
+  }
 }

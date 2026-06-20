@@ -2,7 +2,7 @@ import { Mandate, checkMandate } from "./mandate";
 import { AuditLog } from "./audit";
 import type { PurchaseAction } from "./intent";
 import type { Merchant } from "./merchants";
-import { getPaymentRequestUrl } from "./payment-request";
+import { payEndpoint, type PayResult } from "./pay-gateway";
 
 export interface OrchestratorDeps {
   mandate: Mandate;
@@ -10,19 +10,16 @@ export interface OrchestratorDeps {
   log: AuditLog;
   parse: (t: string) => Promise<PurchaseAction>;
   resolve: (item: string) => Promise<Merchant | null>;
-  pay?: (recipient: string, lamports: number) => Promise<string>;
+  pay?: (path: string) => Promise<PayResult>;
 }
 
 export interface PurchaseResult {
   ok: boolean;
   reason?: string;
   txSig?: string;
-  paymentUrl?: string;
   merchant?: string;
   amountUsd?: number;
 }
-
-const USD_PER_SOL = 150;
 
 export async function runPurchase(d: OrchestratorDeps): Promise<PurchaseResult> {
   const action = await d.parse(d.transcript);
@@ -35,32 +32,23 @@ export async function runPurchase(d: OrchestratorDeps): Promise<PurchaseResult> 
   });
   if (!check.ok) return { ok: false, reason: check.reason };
 
-  const lamports = Math.round((merchant.priceUsd / USD_PER_SOL) * 1e9);
+  // The device's own wallet pays the local x402 gateway via the `pay` CLI —
+  // no browser wallet connection is involved.
+  const pay = d.pay ?? payEndpoint;
+  const result = await pay(`v1/${merchant.item}`);
+  if (!result.ok) return { ok: false, reason: "payment-failed" };
 
-  // Generate Solana Pay payment request
-  const paymentUrl = getPaymentRequestUrl({
-    recipient: merchant.devnetWallet,
-    amount: lamports,
-    reference: d.mandate.mandateId,
-    label: "jarvismaxxing",
-    message: `Authorized by voice: ${d.mandate.voiceScore.toFixed(2)}`,
-    memo: `${action.item} purchase`,
-  });
-
-  // Update mandate spent amount (pending confirmation)
   d.mandate.spentUsd += merchant.priceUsd;
-
-  // Log the pending transaction
   d.log.append({
     mandateId: d.mandate.mandateId,
     item: action.item,
     amountUsd: merchant.priceUsd,
-    txSig: `[pending]`,
+    txSig: result.receipt.reference,
   });
 
   return {
     ok: true,
-    paymentUrl,
+    txSig: result.receipt.reference,
     merchant: merchant.name,
     amountUsd: merchant.priceUsd,
   };

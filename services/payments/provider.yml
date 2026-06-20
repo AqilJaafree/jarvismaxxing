@@ -1,0 +1,42 @@
+name: jarvismaxxing
+subdomain: jarvismaxxing
+title: "Jarvismaxxing Merchants"
+description: "Voice-authorized agentic payments demo: water and bus micro-purchases."
+category: shopping
+version: v1
+
+routing:
+  type: respond
+  status: 200
+  body: '{"status":"ok"}'
+
+operator:
+  currencies:
+    usd: ["USDC", "USDT"]
+  network: localnet
+  fee_payer: true
+
+endpoints:
+  - method: POST
+    path: "v1/water"
+    resource: "water"
+    description: "Purchase one unit of water from AquaVend"
+    metering:
+      dimensions:
+        - direction: usage
+          unit: requests
+          scale: 1
+          tiers:
+            - price_usd: 0.5
+
+  - method: POST
+    path: "v1/bus"
+    resource: "bus"
+    description: "Purchase one bus fare from CityBus"
+    metering:
+      dimensions:
+        - direction: usage
+          unit: requests
+          scale: 1
+          tiers:
+            - price_usd: 1.2
