@@ -8,7 +8,8 @@
 
 ## 1. One-Liner
 
-A voice-authorized AI payment agent that solves the agentic **"approval gap."** Your biometric voiceprint is the signed mandate, so the agent transacts within a bounded session budget — no per-transaction wallet confirmation friction.
+A voice-authorized AI payment agent that solves the agentic **"approval gap."** Your biometric voiceprint is the signed mandate, so the agent trans
+acts within a bounded session budget — no per-transaction wallet confirmation friction.
 
 ---
 
