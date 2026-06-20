@@ -6,3 +6,5 @@ __pycache__
 *.pyc
 data/voiceprints
 .venv
+apps/web/data/payer.json
+apps/web/data/token.json

@@ -4,7 +4,7 @@ export interface PurchaseAction { item: string; qty: number; maxPriceUsd: number
 
 const SYSTEM = `You convert a user's spoken request into a JSON purchase action.
 Respond with ONLY minified JSON: {"item": string, "qty": number, "maxPriceUsd": number}.
-Known items: "water", "bus". If unclear, choose the closest known item.`;
+Known items: "water", "bus", "coffee", "parking". If unclear, choose the closest known item.`;
 
 type APIProvider = "anthropic" | "litellm-remote" | "litellm-local";
 

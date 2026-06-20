@@ -1,4 +1,15 @@
 [
-  { "name": "AquaVend", "category": "water", "item": "water", "priceUsd": 0.5, "devnetWallet": "AM9tkemP6YR5ReLR88E3s8wVUpQ17zpXNWpuMbDtwtGb" },
-  { "name": "CityBus", "category": "bus", "item": "bus", "priceUsd": 1.2, "devnetWallet": "AM9tkemP6YR5ReLR88E3s8wVUpQ17zpXNWpuMbDtwtGb" }
+  { "name": "AquaVend", "category": "water", "item": "water", "priceUsd": 0.5, "devnetWallet": "AM9tkemP6YR5ReLR88E3s8wVUpQ17zpXNWpuMbDtwtGb", "location": { "city": "Kuala Lumpur", "lat": 3.139, "lng": 101.6869 } },
+  { "name": "SpringWell", "category": "water", "item": "water", "priceUsd": 0.65, "devnetWallet": "AM9tkemP6YR5ReLR88E3s8wVUpQ17zpXNWpuMbDtwtGb", "location": { "city": "Bangkok", "lat": 13.7563, "lng": 100.5018 } },
+  { "name": "HydroMart", "category": "water", "item": "water", "priceUsd": 0.75, "devnetWallet": "AM9tkemP6YR5ReLR88E3s8wVUpQ17zpXNWpuMbDtwtGb", "location": { "city": "Singapore", "lat": 1.3521, "lng": 103.8198 } },
+
+  { "name": "CityBus", "category": "bus", "item": "bus", "priceUsd": 1.2, "devnetWallet": "AM9tkemP6YR5ReLR88E3s8wVUpQ17zpXNWpuMbDtwtGb", "location": { "city": "Kuala Lumpur", "lat": 3.139, "lng": 101.6869 } },
+  { "name": "MetroLink", "category": "bus", "item": "bus", "priceUsd": 1.5, "devnetWallet": "AM9tkemP6YR5ReLR88E3s8wVUpQ17zpXNWpuMbDtwtGb", "location": { "city": "Singapore", "lat": 1.3521, "lng": 103.8198 } },
+
+  { "name": "BeanHub", "category": "coffee", "item": "coffee", "priceUsd": 1.0, "devnetWallet": "AM9tkemP6YR5ReLR88E3s8wVUpQ17zpXNWpuMbDtwtGb", "location": { "city": "Kuala Lumpur", "lat": 3.139, "lng": 101.6869 } },
+  { "name": "CafeNow", "category": "coffee", "item": "coffee", "priceUsd": 1.35, "devnetWallet": "AM9tkemP6YR5ReLR88E3s8wVUpQ17zpXNWpuMbDtwtGb", "location": { "city": "Bangkok", "lat": 13.7563, "lng": 100.5018 } },
+  { "name": "Roastery", "category": "coffee", "item": "coffee", "priceUsd": 1.8, "devnetWallet": "AM9tkemP6YR5ReLR88E3s8wVUpQ17zpXNWpuMbDtwtGb", "location": { "city": "Singapore", "lat": 1.3521, "lng": 103.8198 } },
+
+  { "name": "ParkEasy", "category": "parking", "item": "parking", "priceUsd": 0.8, "devnetWallet": "AM9tkemP6YR5ReLR88E3s8wVUpQ17zpXNWpuMbDtwtGb", "location": { "city": "Kuala Lumpur", "lat": 3.139, "lng": 101.6869 } },
+  { "name": "QuickPark", "category": "parking", "item": "parking", "priceUsd": 1.1, "devnetWallet": "AM9tkemP6YR5ReLR88E3s8wVUpQ17zpXNWpuMbDtwtGb", "location": { "city": "Singapore", "lat": 1.3521, "lng": 103.8198 } }
 ]

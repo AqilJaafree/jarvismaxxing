@@ -1,0 +1,213 @@
+.shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(0, 200, 255, 0.12), transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(255, 110, 0, 0.08), transparent 55%),
+    #04070d;
+  color: #c9f3ff;
+  padding: 2.5rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.title {
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.35em;
+  color: #7fe9ff;
+  text-shadow: 0 0 8px rgba(0, 220, 255, 0.65), 0 0 24px rgba(0, 220, 255, 0.3);
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: #5d8ba0;
+  text-transform: uppercase;
+}
+
+.core {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 220, 255, 0.35);
+}
+
+.ringOuter {
+  width: 170px;
+  height: 170px;
+  animation: spin 14s linear infinite;
+  border-style: dashed;
+}
+
+.ringMid {
+  width: 130px;
+  height: 130px;
+  animation: spin 9s linear infinite reverse;
+}
+
+.pulse {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(0, 220, 255, 0.45);
+  animation: none;
+}
+
+.pulseActive {
+  animation: pulse 1.6s ease-out infinite;
+}
+
+.micButton {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid #2fd8ff;
+  background: radial-gradient(circle at 40% 30%, #1a3b46, #021014 75%);
+  color: #aef2ff;
+  font-size: 1.8rem;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(0, 220, 255, 0.55), inset 0 0 14px rgba(0, 220, 255, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.micButton:hover {
+  transform: scale(1.04);
+}
+
+.micButtonActive {
+  border-color: #ff7a3d;
+  background: radial-gradient(circle at 40% 30%, #4a2412, #1a0a04 75%);
+  box-shadow: 0 0 26px rgba(255, 122, 61, 0.7), inset 0 0 16px rgba(255, 122, 61, 0.4);
+  color: #ffd2b0;
+}
+
+.micLabel {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: #6fb6cf;
+  text-align: center;
+  max-width: 220px;
+  text-transform: uppercase;
+}
+
+.statusLine {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: #8fe3ff;
+  min-height: 1.4em;
+  text-align: center;
+}
+
+.grid {
+  width: 100%;
+  max-width: 720px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  border: 1px solid rgba(0, 220, 255, 0.3);
+  background: linear-gradient(180deg, rgba(0, 220, 255, 0.06), rgba(0, 0, 0, 0.2));
+  border-radius: 6px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 0 16px rgba(0, 220, 255, 0.08);
+  font-size: 0.82rem;
+}
+
+.panelTitle {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ff9a5a;
+  text-shadow: 0 0 6px rgba(255, 138, 61, 0.5);
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.panelEmpty {
+  color: #4d7587;
+  font-style: italic;
+}
+
+.statRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.15rem 0;
+  color: #bfeeff;
+}
+
+.statRow span:first-child {
+  color: #5d8ba0;
+}
+
+.barTrack {
+  margin-top: 0.5rem;
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(0, 220, 255, 0.12);
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  background: linear-gradient(90deg, #2fd8ff, #ff9a5a);
+  transition: width 0.3s ease;
+}
+
+.logList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.logEntry {
+  border-left: 2px solid #2fd8ff;
+  padding-left: 0.5rem;
+  color: #bfeeff;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+}
+
+.logTime {
+  color: #4d7587;
+  margin-right: 0.4rem;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 220, 255, 0.45); }
+  70% { box-shadow: 0 0 0 22px rgba(0, 220, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 220, 255, 0); }
+}

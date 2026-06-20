@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { MicButton } from "@/components/MicButton";
 import { SessionPanel } from "@/components/SessionPanel";
 import { AuditLog } from "@/components/AuditLog";
+import styles from "@/styles/jarvis.module.css";
 
 export default function Home() {
   const [enrolled, setEnrolled] = useState(false);
@@ -66,19 +67,24 @@ export default function Home() {
   }
 
   return (
-    <main style={{ maxWidth: 640, margin: "3rem auto", fontFamily: "system-ui" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "2rem" }}>
-        <h1>jarvismaxxing</h1>
+    <main className={styles.shell}>
+      <div className={styles.header}>
+        <span className={styles.title}>J.A.R.V.I.S.</span>
       </div>
-      <p>Voice-authorized agentic payments via x402 (pay.sh devnet sandbox).</p>
+      <span className={styles.subtitle}>Voice-authorized agentic payments · x402 sandbox</span>
+
       {!enrolled ? (
         <MicButton label={`Enroll voice (${enrollCount}/3)`} onAudio={enroll} />
       ) : (
         <MicButton label="Speak to Jarvis" onAudio={verify} />
       )}
-      <p>{status}</p>
-      <SessionPanel mandate={mandate} />
-      <AuditLog entries={audit} />
+
+      <div className={styles.statusLine}>{status}</div>
+
+      <div className={styles.grid}>
+        <SessionPanel mandate={mandate} />
+        <AuditLog entries={audit} />
+      </div>
     </main>
   );
 }
