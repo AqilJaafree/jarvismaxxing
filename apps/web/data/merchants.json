@@ -1,4 +1,4 @@
 [
-  { "name": "AquaVend", "category": "water", "item": "water", "priceUsd": 0.5, "devnetWallet": "REPLACE_WITH_DEVNET_PUBKEY_1" },
-  { "name": "CityBus", "category": "bus", "item": "bus", "priceUsd": 1.2, "devnetWallet": "REPLACE_WITH_DEVNET_PUBKEY_2" }
+  { "name": "AquaVend", "category": "water", "item": "water", "priceUsd": 0.5, "devnetWallet": "AM9tkemP6YR5ReLR88E3s8wVUpQ17zpXNWpuMbDtwtGb" },
+  { "name": "CityBus", "category": "bus", "item": "bus", "priceUsd": 1.2, "devnetWallet": "AM9tkemP6YR5ReLR88E3s8wVUpQ17zpXNWpuMbDtwtGb" }
 ]
